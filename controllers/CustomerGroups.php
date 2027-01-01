@@ -39,7 +39,32 @@ class CustomerGroups extends Controller
         if ($field === 'users' && PluginManager::instance()->hasPlugin('Winter.Location')) {
             $config->view['list']   = '$/winter/user/models/user/columns.yaml';
             $config->manage['list'] = '$/winter/user/models/user/columns.yaml';
-            $config->manage['form'] = '$/winter/user/models/user/fields.yaml';
         }
+    }
+
+    /**
+     * Customers can only be added to or removed from a group here. Their accounts are managed in Winter.User.
+     */
+    public function onRelationManageCreate()
+    {
+        abort(403);
+    }
+
+    public function onRelationManageUpdate()
+    {
+        abort(403);
+    }
+
+    public function onRelationManageDelete()
+    {
+        abort(403);
+    }
+
+    /**
+     * The behavior's version calls its own onRelationManageDelete(), not the one above.
+     */
+    public function onRelationButtonDelete()
+    {
+        abort(403);
     }
 }
